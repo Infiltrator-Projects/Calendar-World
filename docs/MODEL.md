@@ -1,42 +1,21 @@
-# World Calendar — computational and historical model
+# World Calendar
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `world` |
-| Resource kind | `calendar` |
-| Canonical compiled name | `World Calendar.so` |
-| Intended installation | `/System/Resources/Calendars/World Calendar.so` |
+The model follows the World Calendar proposal. Its civil year starts on Gregorian 1 January, including the proleptic extension through year zero. It represents a proposed reform and makes no claim about historical adoption.
 
-## Maintained model
+Each quarter has months of 31, 30 and 30 days. Its ordinary month starts are offsets 0, 31 and 61. Four quarters give 364 days. Gregorian leap years are multiples of 4, except centuries that are not multiples of 400. Leapyear Day comes after the first 182 ordinary days. Worldsday comes after all 364. These are special days in the public interface. Their numeric coordinates preserve navigation compatibility.
 
-World Calendar reform proposal with its own explicit intercalary days.
+| Gregorian day | Display | Interface fields |
+| --- | --- | --- |
+| 30 June 2024 | 30 June 2024 | 6, 30 |
+| 1 July 2024 | Leapyear Day, 2024 | 6, 31, special, L |
+| 2 July 2024 | 1 July 2024 | 7, 1 |
+| 31 December 2024 | Worldsday, 2024 | 12, 31, special, W |
+| 1 January 2025 | 1 January 2025 | 1, 1 |
 
-## Historical scope / fidelity limitation
+The interface accepts years −2,147,483,648 through 2,147,483,647. The corresponding day numbers range from −784,350,575,245 to 784,354,017,364 inclusive. A shift by whole 400-year cycles makes division nonnegative throughout that domain. Splitting each cycle of 146,097 days into centuries, groups of four and single years locates the year. A final leap day belongs to the last unit in its group. Once the special days have been handled, division by 91 gives the quarter.
 
-**Implemented interpretation:** World Calendar proposal.
+Moving forward a year from Leapyear Day in 2024 yields 30 June 2025. Moving back then yields 30 June 2024 because the intermediate year has no Leapyear Day.
 
-**Fidelity boundary:** Not an adopted universal civil chronology.
+A Julian day number here identifies a whole civil day supplied by the caller. The host is responsible for turning a local instant into that day. The provider performs no clock or time zone conversion.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
-
-## Observable behaviour
-
-The provider owns fields, localized formatting, period starts and navigation. Field extraction determines the supported date domain; every other operation must reject the same invalid input. Switching calendar presentation cannot rewrite canonical instants or event ordering.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source copy status
-
-The model-specific implementation and required helpers are now copied into this repository. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
+The [previous model](https://github.com/Infiltrator-Projects/Calendar-World/blob/670b481e68ee61270458112883dcf643b9f5b045/docs/MODEL.md) and the original reference and accuracy fixtures define the compatibility baseline. See the [project chronology notes](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md).

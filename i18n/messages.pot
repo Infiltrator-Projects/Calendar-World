@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Extracted only from this provider's private source.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
 msgid "January"
 msgstr ""
 
@@ -40,12 +43,4 @@ msgid "Leapyear Day"
 msgstr ""
 
 msgid "Worldsday"
-msgstr ""
-
-#, c-format
-msgid "%d %s %lld %s"
-msgstr ""
-
-#, c-format
-msgid "%d %s %lld"
 msgstr ""

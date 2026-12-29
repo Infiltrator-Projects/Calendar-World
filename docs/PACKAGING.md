@@ -1,15 +1,19 @@
-# World Calendar packaging
+# Building packages
 
-Version: `VERSION`. Package: `infiltrator-calendar-world`.
+Run `make deb` to create a portable amd64 package in `dist/`. Run `make native-deb` to build for this CPU with two-pass profile-guided optimisation. The native version adds `+native1`. These targets only build packages. Git checkouts must be clean. Prepared archives use SOURCE-REVISION and SOURCE-EPOCH for package metadata.
 
-`make release` creates two uploaded assets: a portable amd64 Debian package and a small text-only native network installer (`-native-installer.run`). GitHub supplies its automatic source ZIP separately. The installer fetches the exact provider revision and its pinned Common submodule, verifies their identities, builds locally and installs a native package; it embeds neither source archives nor binary payloads.
+To exercise the local installer without installing anything, run the following from the repository root.
 
-The aggressive installer compiles twice with GCC: instrumentation and actual provider-ABI training, then `-O3`, the compiler's local CPU target, LTO and measured PGO. Missing profile data is a build failure. Copy-regression and model-accuracy checks run during training, on the final build and after stripping. Floating-point semantics are preserved; no fast-math flag is used. Calendar authority comparison remains a separate forensic audit because some published authorities intentionally disagree.
+```sh
+bash packaging/installer/build.sh install --build-only --profile aggressive --output "$PWD/build/native-packages"
+bash packaging/installer/check-upgrade.sh dist/*_amd64.deb
+bash tools/lifecycle.sh dist/*_amd64.deb build/native-packages/*.deb
+```
 
-The native package has version `VERSION+native1`; the generic release uses `VERSION`. Both own only `/System/Resources/Calendars/World Calendar.so` and one provider-owned PDF at `/System/Resources/Documentation/Calendar-World.pdf`. No installer scripts, training code or source archive are installed. Debian package metadata records source revision, flags, PGO, package identity and the installed module's SHA-256. Runtime dependencies include the actual minimum GLIBC symbol version, GLib where needed, and an ICU 72–81 alternative for ICU-backed formatting.
+Use a single portable package in dist for this sequence. Both upgrade checks use temporary dpkg roots. On unprivileged hosts, dpkg-statoverride maps only the test paths to the current user inside those roots. The package checker verifies root ownership in the original archive. The package replaces its own files from `infiltrator-calendar-resources`. The validation checks ownership, the flat documentation location, SHA-256, permissions, the exact stripped module, the absence of dependencies and the absence of maintainer scripts.
 
-`Replaces: infiltrator-calendar-resources` permits dpkg to transfer this provider's existing path from the old combined package without deleting the other providers. Removing this package removes its own module and PDF; removing a consumer does not. Reinstalling the legacy combined package is not the independent upgrade path; InfiltratorOS now installs the independent providers. Common's source implementation is preserved.
+From a complete Git checkout, `make release` builds two local files in an empty dist directory. The additional shell installer fetches the exact provider and Common commits. It requires those commits to be reachable. The normal installation path can provision missing compiler tools and invokes dpkg. The offline source snapshot supports the local build-only route above.
 
-The release workflow installs and tests the exact native `.run` on Ubuntu 24.04, qualifies the two uploaded artifacts, stages a draft release, verifies every remotely uploaded byte, and publishes that draft. Published releases are immutable; product changes require advancing `VERSION`. A rerun for a superseded main commit does not publish.
+## Guide maintenance
 
-Translations use the provider-owned gettext domain `infiltrator-calendar-world`. The package ships only its own messages in `/usr/share/locale/<language>/LC_MESSAGES/infiltrator-calendar-world.mo`; Common’s combined translation package is not required. The exact compiled catalogues are checked through the provider ABI before packaging.
+GUIDE.json records the facts and GUIDE.svg contains the editable page. Update both when the model changes. `bash docs/render-guide.sh` creates build/GUIDE.pdf with Inkscape, Fontconfig, DejaVu Sans, pyftsubset, qpdf and pdftotext. Review the rendered page and copy it to docs/GUIDE.pdf. Normal builds use the reviewed file. After an intentional source or input change, run `bash tools/refresh.sh` and review the changed hashes before running the tests.

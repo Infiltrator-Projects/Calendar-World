@@ -6,7 +6,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Calendar 1.0.82\n"
+"Project-Id-Version: InfiltratorOS Calendar\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-18 17:35+0800\n"
 "PO-Revision-Date: 2026-09-01 03:05+0000\n"
@@ -57,12 +57,4 @@ msgid "Leapyear Day"
 msgstr "Giorno dell'anno bisestile"
 
 msgid "Worldsday"
-msgstr "Worldsday"
-
-#, c-format
-msgid "%d %s %lld %s"
-msgstr "%d %s %lld %s"
-
-#, c-format
-msgid "%d %s %lld"
-msgstr "%d %s %lld"
+msgstr "Giorno mondiale"

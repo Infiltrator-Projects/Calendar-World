@@ -58,11 +58,3 @@ msgstr "Leapyear Day"
 
 msgid "Worldsday"
 msgstr "Worldsday"
-
-#, c-format
-msgid "%d %s %lld %s"
-msgstr "%d %s %lld %s"
-
-#, c-format
-msgid "%d %s %lld"
-msgstr "%d %s %lld"

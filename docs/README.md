@@ -1,16 +1,10 @@
-# World Calendar — documentation index
+# World Calendar documentation
 
-This repository contains source for exactly one `calendar` provider, stable ID `world`. The Common original is retained.
-
-- [Overview](../README.md) — identity, model, current status and source links.
-- [Model](MODEL.md) — maintained interpretation and fidelity boundaries.
-- [Architecture](ARCHITECTURE.md) — local source, helpers and native ABI.
-- [Validation](VALIDATION.md) — completed copy checks and remaining qualification.
-- [Roadmap](ROADMAP.md) — copy baseline and later packaging/release work.
-- [Source copy record](../SOURCE.md) — original revision, local build and copying method.
-- [Source manifest](../SOURCE-MANIFEST.json) — file provenance and hashes.
-- [Recorded results](../VALIDATION-RESULTS.json) — exact checks and tested host.
-
-## Independent forensic audit
-
-See [audit findings](FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
+- [Illustrated reading guide](GUIDE.pdf)
+- [Calendar arithmetic and range](MODEL.md)
+- [Interface and failure behaviour](ARCHITECTURE.md)
+- [Implementation findings](FORENSIC-AUDIT.md)
+- [Qualification and benchmarks](VALIDATION.md)
+- [Packages and editable guide](PACKAGING.md)
+- [Integration checklist](ROADMAP.md)
+- [Engineering philosophy](PHILOSOPHY.md)

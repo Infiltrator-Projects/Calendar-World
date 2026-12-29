@@ -1,35 +1,23 @@
 {
-  "source_revision": "8d60662114e3052380f6f88ad3cacd9732ae7131",
-  "source_version": "1.19.78",
-  "date": "2026-10-27",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
-  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
-  "independent_source_build": true,
-  "strict_c11_warnings_as_errors": true,
-  "common_checkout_or_archive_required_by_build": false,
-  "comparison": {
-    "repository": "Calendar-World",
-    "compared_observations": 883,
-    "retained_fixtures": 84,
-    "exports": [
-      "infiltratr_temporal_calendar_provider_v1",
-      "infiltratr_temporal_resource_metadata_v1"
-    ],
-    "abi_identical": true,
-    "behaviour_identical": true
-  },
-  "original_module_suites_against_copied_binaries": [
-    {
-      "suite": "test-calendars",
-      "exit": 0,
-      "passed_tests": 6
-    },
-    {
-      "suite": "test-clocks",
-      "exit": 0,
-      "passed_tests": 16
-    }
+  "provider": "world",
+  "version": "1.0.14",
+  "architecture": "Linux amd64",
+  "compiler": "GCC 14.2.0",
+  "original_reference_cases": 84,
+  "original_accuracy_cases": 116,
+  "consecutive_days": 146097,
+  "years": "years 2000 to 2399",
+  "edge_days": 1480,
+  "text_buffer_pairs": 3641,
+  "failures": 0,
+  "sanitizers": [
+    "address",
+    "undefined"
   ],
-  "common_modified": false,
-  "limitation": "These checks qualify the source copy on the recorded Linux host. No new historical audit, cross-platform release, installer, package handover, or release artifact is claimed."
+  "leak_detection": false,
+  "required_shared_objects": [],
+  "optional_imports": [
+    "getenv"
+  ],
+  "scope": "Provider tests only. No live desktop or public download test."
 }
