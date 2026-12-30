@@ -1,6 +1,6 @@
 # World Calendar · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 The World Calendar proposal preserves twelve month names and repeats four identical quarters. Each quarter has thirteen complete weeks. Worldsday and the leap insertion stand outside the weekday sequence. The proposed first day of every quarter is Sunday.
 

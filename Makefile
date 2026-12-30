@@ -59,7 +59,12 @@ $(TARGET): $(B)/provider.o exports.map
 	$(CXX) $(DEF) $(OPT) $(LINK) "$<" -o "$@"
 $(B)/contract: tests/contract.cpp $(wildcard tests/*.hpp) $(API) $(OPTS) Makefile
 	$(CXX) $(CXXOPTS) -O2 "$<" -ldl -pthread -o "$@"
-check: all $(B)/contract
+$(B)/roundtrip: tests/roundtrip.cpp src/model.hpp $(API) $(OPTS) Makefile
+	$(CXX) $(CXXOPTS) -O2 "$<" -o "$@"
+.PHONY: roundtrip
+roundtrip: $(B)/roundtrip
+	"$<"
+check: all $(B)/contract roundtrip
 	bash tools/verify.sh "$(NAME)" "$(B)/contract"
 audit-authorities: check
 	"$(B)/contract" "$(abspath $(B))/$(RESOURCE_NAME).so" --model

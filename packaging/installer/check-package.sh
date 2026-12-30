@@ -40,6 +40,6 @@ cmp docs/GUIDE.pdf "$pdf"
 [[ -z $(find "$work" ! -type f ! -type d -print -quit) ]]
 dpkg-deb -e "$package_file" "$work/control"
 [[ $(find "$work/control" -mindepth 1 -printf '%P\n') == control ]]
-make -s --no-print-directory PROFILE="$profile" BUILD_DIR="build/$profile" "build/$profile/contract"
+make -s --no-print-directory PROFILE="$profile" BUILD_DIR="build/$profile" "build/$profile/contract" roundtrip
 bash tools/verify.sh "$lib" "build/$profile/contract"
 echo "$expected checked the installed C++20 module and its manual"

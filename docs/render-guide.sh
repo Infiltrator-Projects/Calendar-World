@@ -25,4 +25,4 @@ else
     grep -Fq 'Leapyear Day' "$work/page.txt"
     grep -Fq 'Worldsday' "$work/page.txt"
 fi
-echo 'Review build/GUIDE.pdf before replacing docs/GUIDE.pdf.'
+echo 'build/GUIDE.pdf is the single-page illustration. Keep the full manual in docs/GUIDE.pdf.'
