@@ -1,25 +1,27 @@
 # World Calendar
 
-InfiltratorOS calendar provider `world` · 1.0.14 · C++20
+The World Calendar proposal preserves twelve month names and repeats four identical quarters. Each quarter has thirteen complete weeks. Worldsday and the leap insertion stand outside the weekday sequence. The proposed first day of every quarter is Sunday.
 
-The World Calendar proposal divides each year into four equal quarters of thirteen weeks. Worldsday follows December and Leapyear Day follows June in Gregorian leap years. These two days stand outside the weekly cycle.
+The InfiltratorOS calendar resource `world` implements the [World Calendar reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-The provider converts an integer Julian day number into display fields and labels. It also locates a period start and moves by periods or years. Switching calendars leaves stored instants and event order unchanged.
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-## Build and test
+## Build and verify
 
-Use Linux, GNU Make, GCC with C++20 support, Bash and binutils. A Git checkout uses the pinned Common submodule for interface headers and test utilities. A prepared source snapshot includes those inputs for offline work. No GLib, ICU or gettext runtime is required.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
 make -j2
 make check
+make audit-authorities
 make sanitise
-make deb
 ```
 
-The portable amd64 package contains exactly two files.
+The portable resource is `build/World Calendar.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-- `/System/Resources/Calendars/World Calendar.so`
-- `/System/Resources/Documentation/Calendar-World.pdf`
+## Model boundary
 
-The illustrated [reading guide](docs/GUIDE.pdf) gives examples. See the [date model](docs/MODEL.md), [implementation](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md), [packaging](docs/PACKAGING.md) and [source record](SOURCE.md).
+This is a reform proposal. Historical dates were not automatically issued under it. Passing events through the interface must preserve their absolute order, including across days outside the proposed week.

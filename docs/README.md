@@ -1,10 +1,5 @@
 # World Calendar documentation
 
-- [Illustrated reading guide](GUIDE.pdf)
-- [Calendar arithmetic and range](MODEL.md)
-- [Interface and failure behaviour](ARCHITECTURE.md)
-- [Implementation findings](FORENSIC-AUDIT.md)
-- [Qualification and benchmarks](VALIDATION.md)
-- [Packages and editable guide](PACKAGING.md)
-- [Integration checklist](ROADMAP.md)
-- [Engineering philosophy](PHILOSOPHY.md)
+[Reference edition](reference/README.md) · [Independent reconstruction](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md) · [Illustrated guide](GUIDE.pdf)
+
+Earlier forensic, packaging and performance records describe the revisions on which they were produced. Use the reference edition for the current rules and qualification commands.
