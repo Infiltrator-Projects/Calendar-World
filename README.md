@@ -2,9 +2,9 @@
 
 The World Calendar proposal preserves twelve month names and repeats four identical quarters. Each quarter has thirteen complete weeks. Worldsday and the leap insertion stand outside the weekday sequence. The proposed first day of every quarter is Sunday.
 
-The InfiltratorOS calendar resource `world` implements the rules in the [World Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS calendar resource `world` implements the rules in the [World Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
