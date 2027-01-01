@@ -23,3 +23,7 @@ The portable resource is `build/World Calendar.so`. Use `make deb` in a clean Gi
 ## Model boundary
 
 This is a reform proposal. Historical dates were not automatically issued under it. Passing events through the interface must preserve their absolute order, including across days outside the proposed week.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Calendars/World.so` and `/System/Resources/Manuals/Calendars/World.pdf`. The package identifier remains `calendar-world`.
